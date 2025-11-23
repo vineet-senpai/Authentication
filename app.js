@@ -1,9 +1,10 @@
 // app.js
 
+require('dotenv').config();
 const express = require('express');
 const app= express();
 const path = require('path');
-const port=8080;
+const port = process.env.PORT || 8080;
 const mongoose=require('mongoose');
 const UserLogin=require('./users.js');
 const passport=require('./auth.js')
@@ -13,7 +14,7 @@ app.set('views',path.join(__dirname,'views'));
 app.set('view engine','ejs');
 app.use(express.urlencoded({extended:true}));
 app.use(session({
-    secret: "sataAndagi",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: false
 }));
@@ -31,7 +32,9 @@ class Entry{
 }
 
 async function connectDB(){
-    await mongoose.connect('mongodb://127.0.0.1:27017/authentication');
+    await mongoose.connect(process.env.MONGO_URL);
+    mongoose.connect(process.env.MONGO_URL)
+
 }
 
 app.get('/users',(req,res)=>{
